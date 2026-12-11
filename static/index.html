@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portón Automático - TP Sistemas Digitales</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-icon">🚪</div>
+      <div class="logo-text">
+        <h1>Portón Automático</h1>
+        <span class="subtitle">Levadizo - TP Sistemas Digitales I</span>
+      </div>
+    </div>
+    <div class="status-chip" id="chipEstado">
+      <span class="chip-dot"></span>
+      <span id="chipTexto">Iniciando...</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Simulador visual del portón -->
+  <section class="panel simulador">
+    <h2>Simulador</h2>
+    <div class="garaje">
+      <div class="techo"></div>
+      <div class="pared izq"></div>
+      <div class="pared der"></div>
+      <div class="suelo"></div>
+      <div class="porton" id="porton">
+        <div class="panel-izq"></div>
+        <div class="panel-der"></div>
+      </div>
+      <div class="sensor-badge" id="badgeSensor">
+        <span class="dot" id="dotSensor"></span>
+        <span id="txtSensor">Sensor: Libre</span>
+      </div>
+      <div class="indicadores">
+        <div class="ind">
+          <span class="lbl">Tope Arriba</span>
+          <span class="led led-off" id="ledArriba"></span>
+        </div>
+        <div class="ind">
+          <span class="lbl">Tope Abajo</span>
+          <span class="led led-on" id="ledAbajo"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controles -->
+  <section class="panel controles">
+    <h2>Controles</h2>
+    <div class="btn-grid">
+      <button class="btn btn-primary" data-accion="abrir_remoto" title="Abrir con control remoto">
+        <span class="btn-icon">↑</span>
+        <span>ABRIR Remoto</span>
+      </button>
+      <button class="btn btn-primary" data-accion="cerrar_remoto" title="Cerrar con control remoto">
+        <span class="btn-icon">↓</span>
+        <span>CERRAR Remoto</span>
+      </button>
+      <button class="btn btn-secundario" data-accion="abrir_manual" title="Abrir con botón manual">
+        <span class="btn-icon">↑</span>
+        <span>ABRIR Manual</span>
+      </button>
+      <button class="btn btn-secundario" data-accion="cerrar_manual" title="Cerrar con botón manual">
+        <span class="btn-icon">↓</span>
+        <span>CERRAR Manual</span>
+      </button>
+      <button class="btn btn-sensor" id="btnSensor" data-accion="toggle_sensor">
+        <span class="btn-icon">🚗</span>
+        <span>Sensor: Libre</span>
+      </button>
+      <button class="btn btn-danger" data-accion="reset" title="Reiniciar sistema">
+        <span class="btn-icon">↻</span>
+        <span>Reiniciar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Estado técnico -->
+  <section class="panel estado">
+    <h2>Estado Técnico</h2>
+    <div class="estado-grid">
+      <div class="estado-item">
+        <span class="lbl">Estado actual</span>
+        <span class="valor" id="txtEstado">-</span>
+      </div>
+      <div class="estado-item">
+        <span class="lbl">Motor subir</span>
+        <span class="valor led-ind" id="txtMotorUp">OFF</span>
+      </div>
+      <div class="estado-item">
+        <span class="lbl">Motor bajar</span>
+        <span class="valor led-ind" id="txtMotorDown">OFF</span>
+      </div>
+      <div class="estado-item">
+        <span class="lbl">LED indicador</span>
+        <span class="valor led-ind" id="txtLed">OFF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Log de eventos -->
+  <section class="panel logs">
+    <h2>Log de Eventos</h2>
+    <div class="log-container" id="logContainer">
+      <div class="log-empty">Esperando eventos...</div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
